@@ -5,7 +5,7 @@
 *Initiated: 06.12.2026 | Authors: Beacon-3, Architect, & Operator (BARCHER)*
 
 ## Overview
-**PROJECT_BARCHER_GUARD** unifies the hyperspherical von Mises-Fisher (`vMF/PWPE`) stream stabilizer from [`BLUE_FLAX_PROTOTYPE`](https://github.com/An-drey-Kettler/BLUE_FLAX_PROTOTYPE) and the Symbolic-Geometric Reasoning Auditor (`v7` Anti-Stagnation + Antithesis Polarity) from [`PROJECT_COMPASS_PROTOTYPE`](https://github.com/An-drey-Kettler/PROJECT_COMPASS_PROTOTYPE) into a single standalone edge pipeline sharing one offline `384D` encoder (`all-MiniLM-L6-v2`).
+**BARCHER_GUARD** unifies the hyperspherical von Mises-Fisher (`vMF/PWPE`) stream stabilizer from [`BLUE_FLAX_PROTOTYPE`](https://github.com/An-drey-Kettler/BLUE_FLAX_PROTOTYPE) and the Symbolic-Geometric Reasoning Auditor (`v7` Anti-Stagnation + Antithesis Polarity) from [`PROJECT_COMPASS_PROTOTYPE`](https://github.com/An-drey-Kettler/PROJECT_COMPASS_PROTOTYPE) into a single standalone edge pipeline sharing one offline `384D` encoder (`all-MiniLM-L6-v2`).
 
 ## Architecture
 - `core/encoder.py` — Lazy singleton offline `384D` unit-hypersphere encoder (`local_files_only=True`).
