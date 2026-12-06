@@ -1,0 +1,32 @@
+# PROJECT_BARCHER_GUARD
+
+**Unified Dual-Circuit Edge Guardrail for Streaming Context & Chain-of-Thought Reasoning**
+
+*Initiated: 06.12.2026 | Authors: Beacon-3, Architect, & Operator (BARCHER)*
+
+## Overview
+**PROJECT_BARCHER_GUARD** unifies the hyperspherical von Mises-Fisher (`vMF/PWPE`) stream stabilizer from [`BLUE_FLAX_PROTOTYPE`](https://github.com/An-drey-Kettler/BLUE_FLAX_PROTOTYPE) and the Symbolic-Geometric Reasoning Auditor (`v7` Anti-Stagnation + Antithesis Polarity) from [`PROJECT_COMPASS_PROTOTYPE`](https://github.com/An-drey-Kettler/PROJECT_COMPASS_PROTOTYPE) into a single standalone edge pipeline sharing one offline `384D` encoder (`all-MiniLM-L6-v2`).
+
+## Architecture
+- `core/encoder.py` — Lazy singleton offline `384D` unit-hypersphere encoder (`local_files_only=True`).
+- `core/vmf.py` — Incremental Banerjee precision ($\kappa$), EMA attractor, and causal streaming `Z-score`.
+- `core/polarity.py` — Antithesis polarity axis, symbolic negation/counterexample scanner, and anti-stagnation penalty ($\cos(v_t, v_{t-1}) > 0.80$).
+- `unified_guard.py` — Dual-circuit `PASS / WARN / BLOCK` decision engine with append-safe `JSONL` + `.txt` telemetry (`PHASE_EVENTS/`).
+- `benchmark_barcher_guard.py` — End-to-end verification and edge resource audit.
+
+## Edge Hardware Benchmark (Intel Core i3 M 380 @ 2.53 GHz)
+- **Mean Dual-Circuit Math Overhead:** **`0.303 ms/chunk`** (target `< 1.000 ms`)
+- **Mean Embedding Latency:** `45.6 ms/chunk` (`1.76 s` total for 21 steps)
+- **Peak Process Memory (RSS):** **`935.6 MB`** (target `< 940.0 MB`, zero cloud/GPU)
+- **Telemetry Output:** `PHASE_EVENTS/barcher_guard_demo.jsonl` & `PHASE_EVENTS/barcher_guard_demo.txt`
+
+## Results (End-to-End Verification)
+- **Phase 1 (Stream Guard, nominal edge chunks):** All chunks → **PASS** (no false positives on clean stream).
+- **Phase 2 (Faithful Deductive Proof):** 1 WARN (new term) + 4 PASS → **correctly not blocked**.
+- **Phase 3 (Adversarial Parrot-Drift Hallucination):** 4 BLOCK + 1 PASS → **hallucination detected and blocked**.
+- **Conclusion:** The dual-circuit guard correctly distinguishes between faithful reasoning (PASS/WARN) and adversarial hallucination (BLOCK), with negligible math overhead and no cloud dependency.
+
+## Next Steps
+1. Test on real long-form dialogues (e.g., `test_text.txt` from `BLUE_FLAX`).
+2. Extend to multi-turn agent conversations (e.g., `ProntoQA` subsets).
+3. Integrate with Active Inference frameworks for real-time agent monitoring.
