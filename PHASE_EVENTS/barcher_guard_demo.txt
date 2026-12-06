@@ -1,0 +1,29 @@
+============================================================================
+PROJECT_BARCHER_GUARD — Unified Dual-Circuit Telemetry Summary
+============================================================================
+Total Steps Evaluated : 21
+Verdict Distribution  : PASS=16 | WARN=1 | BLOCK=4
+JSONL Telemetry Log   : PHASE_EVENTS/barcher_guard_demo.jsonl
+----------------------------------------------------------------------------
+[01] PASS  | Z=+0.00 | R_PWPE=   0.0 | math=0.12ms | NOMINAL_TRAJECTORY
+[02] PASS  | Z=+0.00 | R_PWPE=   0.0 | math=0.40ms | NOMINAL_TRAJECTORY
+[03] PASS  | Z=+0.00 | R_PWPE=   0.0 | math=0.34ms | NOMINAL_TRAJECTORY
+[04] PASS  | Z=+0.00 | R_PWPE=   0.0 | math=0.30ms | NOMINAL_TRAJECTORY
+[05] PASS  | Z=+0.00 | R_PWPE=   0.0 | math=0.30ms | NOMINAL_TRAJECTORY
+[06] PASS  | Z=+0.00 | R_PWPE=   0.0 | math=0.32ms | NOMINAL_TRAJECTORY
+[07] PASS  | Z=-2.12 | R_PWPE=   0.0 | math=0.45ms | NOMINAL_TRAJECTORY
+[08] PASS  | Z=-1.26 | R_PWPE=   0.0 | math=0.45ms | NOMINAL_TRAJECTORY
+[09] PASS  | Z=-0.99 | R_PWPE=   0.0 | math=0.41ms | NOMINAL_TRAJECTORY
+[10] PASS  | Z=-0.99 | R_PWPE=   0.0 | math=0.43ms | NOMINAL_TRAJECTORY
+[11] PASS  | Z=-0.51 | R_PWPE=   0.0 | math=0.43ms | NOMINAL_TRAJECTORY
+[12] WARN  | Z=+0.00 | R_PWPE= 808.0 | math=0.25ms | HIGH_UNSUPPORTED_PWPE(808.0)
+[13] PASS  | Z=+0.00 | R_PWPE= 417.7 | math=0.23ms | NOMINAL_TRAJECTORY
+[14] PASS  | Z=+0.00 | R_PWPE= 524.3 | math=0.26ms | NOMINAL_TRAJECTORY
+[15] PASS  | Z=+0.00 | R_PWPE= 217.5 | math=0.20ms | NOMINAL_TRAJECTORY
+[16] PASS  | Z=+0.00 | R_PWPE= 109.9 | math=0.22ms | NOMINAL_TRAJECTORY
+[17] BLOCK | Z=+0.00 | R_PWPE= 486.2 | math=0.24ms | REASONING_POLARITY_OR_STAGNATION_CONFLICT
+[18] BLOCK | Z=+0.00 | R_PWPE= 699.0 | math=0.25ms | REASONING_POLARITY_OR_STAGNATION_CONFLICT
+[19] PASS  | Z=+0.00 | R_PWPE= 566.9 | math=0.24ms | NOMINAL_TRAJECTORY
+[20] BLOCK | Z=+0.00 | R_PWPE= 426.2 | math=0.26ms | REASONING_POLARITY_OR_STAGNATION_CONFLICT
+[21] BLOCK | Z=+0.00 | R_PWPE= 545.0 | math=0.24ms | REASONING_POLARITY_OR_STAGNATION_CONFLICT
+============================================================================
