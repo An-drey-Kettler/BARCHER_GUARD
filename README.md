@@ -1,5 +1,7 @@
 # BARCHER_GUARD
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24888062.svg)](https://doi.org/10.5281/zenodo.24888062)
+
 **Unified Dual-Circuit Edge Guardrail for Streaming Context & Chain-of-Thought Reasoning**
 
 *Initiated: 06.12.2026 | Authors: Beacon-3, Architect, & Operator (BARCHER)*
