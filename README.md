@@ -1,4 +1,4 @@
-# PROJECT_BARCHER_GUARD
+# BARCHER_GUARD
 
 **Unified Dual-Circuit Edge Guardrail for Streaming Context & Chain-of-Thought Reasoning**
 
