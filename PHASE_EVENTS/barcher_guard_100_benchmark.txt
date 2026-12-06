@@ -1,0 +1,16 @@
+==============================================================================
+PROJECT_BARCHER_GUARD — 100-Sample End-to-End Unified Benchmark Report
+==============================================================================
+Episodes Evaluated        : 100 (1,100 dual-circuit steps total)
+End-to-End AUROC          : 1.0000 (Mean PWPE: Faithful=431.6 vs Drifted=909.3)
+Pairwise Separation       : 100/100 (100.0%)
+Adversarial Block Rate    : 100/100 chains flagged BLOCK (100.0%)
+Stream Telemetry Verdicts : PASS=8 | WARN=92 | BLOCK=0
+Faithful Step Verdicts    : PASS=260 | WARN=240 | BLOCK=0
+Adversarial Step Verdicts : PASS=1 | WARN=9 | BLOCK=490
+Mean Embed Latency        : 45.8 ms/step
+Mean Dual-Circuit Math    : 0.815 ms/step (Target: < 1.000 ms)
+Peak Process RAM (RSS)    : 917.4 MB (Target: < 940.0 MB)
+Total Wall-Clock Runtime  : 66.18 s
+==============================================================================
+(venv) user@user-Aspire-5733Z:~/LEGACY/BARCHER_GUARD$ 07.12.2026 @ 06:37
