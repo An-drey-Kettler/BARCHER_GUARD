@@ -42,9 +42,10 @@
   - **Adversarial Chain Block Rate:** **`100/100 (100.0%)`** (`490/500` steps flagged `BLOCK`)
   - **False Block Rate on Faithful Proofs:** **`0.0%`** (`0/500` steps blocked)
 
-## Non-Template Cross-Domain Audit (Item C18)
+## Non-Template Cross-Domain Audit
 - **Design:** Evaluates BarcherGuard on 6 diverse, non-template reasoning tasks (logic, law, pharmacology, CS, physics, set theory) with zero ProntoQA vocabulary overlap.
-- **Result (PHASE_EVENTS/non_template_audit_report.txt):**
+- **Script:** `benchmark_non_template_audit.py` (in root).
+- **Results (`PHASE_EVENTS/non_template_audit_report.txt` & `non_template_audit.jsonl`):**
   - **BarcherGuard AUROC:** 0.8056 (Faithful 424.8 vs Hallucinated 506.7).
   - **Unweighted Prompt Cosine Baseline:** AUROC 0.0000 (complete failure).
   - **False Block Rate (Faithful):** 1/6 (16.7%).
