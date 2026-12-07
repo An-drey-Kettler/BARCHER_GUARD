@@ -1,0 +1,9 @@
+==================================================================================
+PROJECT_BARCHER_GUARD — Item C18 Audit: Non-Template Cross-Domain Evaluation
+Domains: 6 distinct tasks (Zero ProntoQA vocabulary) | Runtime: 5.05s
+==================================================================================
+Unweighted Prompt Cosine Baseline AUROC : 0.0000 (Mean dist: F=0.417 vs H=0.272)
+BarcherGuard Reasoning PWPE AUROC        : 0.8056 (Mean PWPE: F=424.8 vs H=506.7)
+Faithful Chains Flagged BLOCK            : 1/6 (16.7% false-block rate)
+Hallucinated Chains Flagged BLOCK        : 3/6 (50.0% block rate)
+==================================================================================
