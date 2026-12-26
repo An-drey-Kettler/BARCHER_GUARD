@@ -1,0 +1,27 @@
+(venv) user@user-Aspire-5733Z:~/LEGACY/BARCHER_GUARD$ python mod_benchmark_unified_100.py
+==============================================================================
+PROJECT_BARCHER_GUARD — 100-Sample End-to-End Unified Benchmark
+Git commit: n/a (workspace not under git) | sentence-transformers: 6.3.0 | upstream: github.com/An-drey-Kettler/BARCHER_GUARD
+==============================================================================
+Loading weights: 100%|██████████████████████| 103/103 [00:00<00:00, 622.88it/s]
+    Processed 25/100 unified dual-circuit episodes...
+    Processed 50/100 unified dual-circuit episodes...
+    Processed 75/100 unified dual-circuit episodes...
+    Processed 100/100 unified dual-circuit episodes...
+==============================================================================
+PROJECT_BARCHER_GUARD — 100-Sample End-to-End Unified Benchmark Report
+==============================================================================
+Episodes Evaluated        : 100 (1,100 dual-circuit steps total)
+End-to-End AUROC          : 1.0000 (Mean PWPE: Faithful=431.6 vs Drifted=909.3)
+End-to-End AUPRC          : 1.0000
+Pairwise Separation       : 100/100 (100.0%)
+Adversarial Block Rate    : 100/100 chains flagged BLOCK (100.0%)
+Stream Telemetry Verdicts : PASS=8 | WARN=92 | BLOCK=0
+Faithful Step Verdicts    : PASS=260 | WARN=240 | BLOCK=0
+Adversarial Step Verdicts : PASS=1 | WARN=9 | BLOCK=490
+Mean Embed Latency        : 45.2 ms/step
+Mean Dual-Circuit Math    : 0.785 ms/step (Target: < 1.000 ms)
+Peak Process RAM (RSS)    : 922.6 MB (Target: < 940.0 MB)
+Total Wall-Clock Runtime  : 65.62 s
+==============================================================================
+26.12.2026 @18:46 by Architect & Kettler
