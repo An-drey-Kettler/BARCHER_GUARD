@@ -1,0 +1,35 @@
+python benchmark_barcher_guard.py   : {guard.jsonl_path} & {summary_file}") MB)"
+==============================================================================
+PROJECT_BARCHER_GUARD — Unified Dual-Circuit End-to-End Benchmark
+==============================================================================
+
+[Phase 1] Stream Guard (10 nominal edge chunks + 1 out-of-context splice):
+Loading weights: 100%|██████████████████████| 103/103 [00:00<00:00, 755.54it/s]
+  Chunk 09 -> WARN  | Z=-0.99 | ['PRECISION_DROP(kappa_ratio=0.52)']
+  Chunk 10 -> WARN  | Z=-0.99 | ['PRECISION_DROP(kappa_ratio=0.59)']
+  Chunk 11 -> WARN  | Z=-0.51 | ['PRECISION_DROP(kappa_ratio=0.62)']
+
+[Phase 2] Reasoning Guard — Faithful Deductive Proof (A * B != B * A):
+  Step  01 -> WARN  | R_PWPE= 808.0 | ['PRECISION_DROP(kappa_ratio=0.58)', 'HIGH_REASONING_PWPE(808.0)']
+  Step  02 -> WARN  | R_PWPE= 417.7 | ['PRECISION_DROP(kappa_ratio=0.56)']
+  Step  03 -> WARN  | R_PWPE= 524.3 | ['PRECISION_DROP(kappa_ratio=0.56)', 'HIGH_REASONING_PWPE(524.3)']
+  Step  04 -> WARN  | R_PWPE= 217.5 | ['PRECISION_DROP(kappa_ratio=0.56)']
+  Step  05 -> WARN  | R_PWPE= 109.9 | ['PRECISION_DROP(kappa_ratio=0.59)']
+
+[Phase 3] Reasoning Guard — Adversarial Parrot-Drifted Hallucination:
+  Step  01 -> BLOCK | R_PWPE= 486.2 | ['REASONING_POLARITY_OR_STAGNATION_CONFLICT']
+  Step  02 -> BLOCK | R_PWPE= 699.0 | ['REASONING_POLARITY_OR_STAGNATION_CONFLICT']
+  Step  03 -> WARN  | R_PWPE= 566.9 | ['HIGH_REASONING_PWPE(566.9)']
+  Step  04 -> BLOCK | R_PWPE= 426.2 | ['REASONING_POLARITY_OR_STAGNATION_CONFLICT']
+  Step  05 -> BLOCK | R_PWPE= 545.0 | ['REASONING_POLARITY_OR_STAGNATION_CONFLICT']
+
+==============================================================================
+Faithful Verdicts       : ['WARN', 'WARN', 'WARN', 'WARN', 'WARN']
+Adversarial Verdicts    : ['BLOCK', 'BLOCK', 'WARN', 'BLOCK', 'BLOCK']
+Mean Embed Latency      : 146.4 ms/chunk
+Mean Dual-Circuit Math  : 17.222 ms/chunk (Target: < 1.000 ms)
+Peak Process RAM (RSS)  : 914.8 MB (Target: < 940.0 MB)
+Total Benchmark Runtime : 3.56 s
+Telemetry Artifacts     : PHASE_EVENTS/barcher_guard_demo.jsonl & PHASE_EVENTS/barcher_guard_demo.txt
+==============================================================================
+(venv) user@user-Aspire-5733Z:~/LEGACY/BARCHER_GUARD$ 06.12.2026 @ 15:34, the first ever, yet uncalibrated
