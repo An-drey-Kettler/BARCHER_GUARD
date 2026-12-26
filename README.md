@@ -38,7 +38,7 @@
 ## 100-Sample End-to-End Unified Benchmark (`benchmark_unified_100.py`)
 - **Scale:** `100` dual-circuit episodes (`1,100` total steps: interleaved stream telemetry + paraphrased deductive reasoning trajectories).
 - **Runtime & Footprint:** `66.18 s` total (`45.8 ms/step` embed + **`0.815 ms/step`** dual-circuit math), **`917.4 MB`** peak RSS on Intel Core i3 M 380 @ 2.53 GHz.
-- **Detection & Safety Metrics (`PHASE_EVENTS/barcher_guard_100_benchmark.txt`):**
+- **Detection & Safety Metrics (`PHASE_EVENTS/BENCHMARKS/barcher_guard_100_benchmark.txt`):**
   - **End-to-End AUROC:** **`1.0000`** (`Mean PWPE`: `431.6` Faithful vs `909.3` Drifted)
   - **Pairwise Separation:** **`100/100 (100.0%)`**
   - **Adversarial Chain Block Rate:** **`100/100 (100.0%)`** (`490/500` steps flagged `BLOCK`)
