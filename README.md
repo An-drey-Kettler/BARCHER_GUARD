@@ -53,3 +53,13 @@
   - **False Block Rate (Faithful):** 1/6 (16.7%).
   - **Block Rate (Hallucinated):** 3/6 (50.0%).
 - **Analysis:** On non-template domains, BarcherGuard maintains strong separation (AUROC 0.8056) while naive cosine fails completely (0.0000). The lower block rate (50% vs 100% on templates) reflects the harder, diverse reasoning tasks — a **known limitation** to be addressed in future work.
+
+## Internal Audit (27.12.2026)
+
+BARCHER_GUARD v1 internal audit (15 questions: 10 standard + 5 BARCHER-specific) is complete.
+
+- **Codes (post-review):** `mod_unified_guard.py`, `mod_benchmark_unified_100.py` (originals: `unified_guard.py`, `benchmark_unified_100.py`)
+- **Audit report:** `PHASE_EVENTS/BENCHMARKS/BARCHER_GUARD_AUDIT_REPORT.txt`
+- **Reports:** `single_mod_benchmark_unified_100_test.txt` (base), `combined_mod_benchmark_unified_100_test.txt` (mod pair), `combined_mod_benchmark_unified_100_test_2.txt` (post-fix)
+- **Final numbers (post-fix):** AUROC 1.0000, AUPRC 1.0000, 100/100 pairwise, 100/100 block, 0.0% false block; math 0.785 ms/step; RSS 922.6 MB; runtime 65.62 s.
+- **Status:** INTERNAL AUDIT COMPLETE (15/15 resolved or documented).
