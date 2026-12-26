@@ -1,0 +1,135 @@
+================================================================================
+BARCHER_GUARD v1 — INTERNAL AUDIT REPORT (post-BLUE_FLAX/COMPASS review)
+================================================================================
+Date: 26.12.2026
+Project: PROJECT_BARCHER_GUARD v1 — Unified Dual-Circuit Edge Guardrail
+Authors: Beacon-3, Architect (Archie), Operator (Andrey Kettler)
+Context: Internal review by analogy with BLUE_FLAX (D. Friedman, Dec 2026)
+and COMPASS v7 (internal, 25.12.2026).
+Scope: 15 questions — standard (κ cap, AUPRC, κ init, prior-only, provenance,
+degenerate, unit norm, boundary, compute_auroc, data provenance) + BARCHER-specific
+(decision thresholds, false block rate, stream WARN rate, dual-circuit interaction,
+IP & Scope Notice).
+================================================================================
+
+1. WHAT WAS REVIEWED
+--------------------------------------------------------------------------------
+BARCHER_GUARD unifies BLUE_FLAX (stream vMF) and COMPASS v7 (reasoning CoT) into
+a single offline 384D dual-circuit guardrail (PASS/WARN/BLOCK, JSONL+TXT telemetry).
+Pre-audit baseline: 100 episodes, AUROC 1.0000, 100/100 block, 0.0% false block,
+0.303 ms math, 935.6 MB RSS.
+
+2. FIXES APPLIED (26.12.2026)
+--------------------------------------------------------------------------------
+- AUPRC: compute_auprc_grouped (ties grouped) added; AUPRC 1.0000.
+- Provenance: get_meta() (commit, sentence-transformers, upstream) added.
+- Degenerate input: mod_unified_guard.py evaluate_chunk — empty text and
+  zero-vector guards (INVALID_EMBEDDING); export_summary() fixed for
+  INVALID_EMBEDDING (counts + stream is None branch).
+- mod_benchmark_unified_100.py: counts include INVALID_EMBEDDING; reasoning
+  None checks; STREAM_BACKGROUND deterministic -> reproducible; unused
+  import hashlib removed; sys.platform handling for ru_maxrss.
+
+3. FINAL NUMBERS (mod_ pair, 26.12.2026)
+--------------------------------------------------------------------------------
+Episodes: 100 (1,100 dual-circuit steps)
+AUROC: 1.0000 (Faithful=431.6 vs Drifted=909.3)
+AUPRC: 1.0000
+Pairwise: 100/100 (100.0%); Block: 100/100 (100.0%)
+Stream verdicts: PASS=8 | WARN=92 | BLOCK=0
+Faithful: PASS=260 | WARN=240 | BLOCK=0
+Adversarial: PASS=1 | WARN=9 | BLOCK=490
+Mean Embed: 45.2 ms/step; Math: 0.785 ms/step; Peak RSS: 922.6 MB
+Runtime: 65.62 s
+Reports: single_mod_benchmark_unified_100_test.txt (base unified_guard),
+combined_mod_benchmark_unified_100_test.txt (mod pair),
+combined_mod_benchmark_unified_100_test_2.txt (post-fix).
+
+ИНИЦИАТИВНОЕ ПРЕДЛОЖЕНИЕ BEACON-4:
+
+4. 15-QUESTION AUDIT DISPOSITION (STANDARD 1–10 + BARCHER-SPECIFIC 11–15)
+--------------------------------------------------------------------------------
+[01] kappa cap = 800.0 (core/vmf.py)
+     Disposition: DOCUMENTED / BY DESIGN. Unified kappa_cap=800.0 governs both
+     Stream (IncrementalVMFTracker) and Reasoning (ReasoningTrajectoryAuditor)
+     circuits to prevent precision spikes across short episodes (unlike standalone
+     BLUE_FLAX live mode, which uses 1e6); that is unified kappa_cap=800.0 is by 
+     design for short episodes, whereas standalone BLUE_FLAX live uses 1e6.
+
+[02] AUPRC Metric & Tie Handling
+     Disposition: RESOLVED. Added compute_auprc_grouped() (ties grouped over
+     unique thresholds) in mod_benchmark_unified_100.py; AUPRC = 1.0000.
+
+[03] kappa init (r_bar = 0.92 -> kappa_0 ~ 2295, capped at 800.0)
+     Disposition: DOCUMENTED. High initial concentration anchors CoT reasoning
+     tightly to the task prompt (mu_0) before adaptive EMA updates proceed.
+
+[04] Causal / Prior-Only Z-Score
+     Disposition: VERIFIED / OK. IncrementalVMFTracker.step() computes Z strictly
+     over prior pwpe_history (len >= 5) before appending the current observation;
+     zero look-ahead leakage.
+
+[05] Execution Provenance
+     Disposition: RESOLVED. Added get_meta() logging git commit hash,
+     sentence-transformers version (6.3.0), and upstream repository URL.
+
+[06] Degenerate Input Handling
+     Disposition: RESOLVED. Added empty-string and zero-norm vector guards
+     (verdict = INVALID_EMBEDDING, stream = None) in evaluate_chunk() and
+     corresponding safe-handling branches in export_summary() and benchmark loops.
+
+[07] Unit-Norm Invariants
+     Disposition: VERIFIED / OK. encode_unit() enforces L2 unit normalization;
+     IncrementalVMFTracker accumulates unnormalized sum vector mu by design so
+     resultant length R = ||mu||/N directly drives concentration kappa.
+
+[08] Warmup & Boundary Conditions
+     Disposition: DOCUMENTED. Stream circuit requires 5-step warmup
+     (len(pwpe_history) >= 5) before emitting non-zero Z-scores; Reasoning
+     circuit initializes immediately from prompt anchor mu_0 (0-step warmup).
+
+[09] AUROC Computational Complexity
+     Disposition: DOCUMENTED / OK FOR BENCHMARK SCALE. Pairwise O(N^2) loop
+     with 0.5 tie-splitting executes 10,000 comparisons in <2 ms at N=100;
+     for N > 1,000, rank-based / sklearn implementation is recommended.
+
+[10] Data Provenance & Template Overlap
+     Disposition: DOCUMENTED / TRANSPARENCY NOTE. Synthetic ProntoQA generator
+     uses seed=2026 with entity/concept lexicons shared with COMPASS v7
+     (seed=108); SHA-256 dataset manifest is recorded prior to public release.
+
+[11] Decision Threshold Calibration (_decide)
+     Disposition: DOCUMENTED. Fixed heuristic thresholds calibrated on local
+     validation episodes: BLOCK if Z >= 4.0 or reasoning conflict; WARN if
+     2.0 <= Z < 4.0, kappa_ratio < 0.80, or reasoning_pwpe > 520.0.
+
+[12] False Block Rate & Non-Template Generalization
+     Disposition: DOCUMENTED / KNOWN LIMITATION. 0.0% false blocks (0/500 steps)
+     on structured template trajectories; on non-template free-form probes,
+     symbolic-geometric hybrid exhibits 16.7% (1/6) false block and 50.0% (3/6)
+     hallucination catch rate (scope bounded to structured/rule-anchored flows).
+
+[13] Stream Telemetry WARN Rate (PASS=8 | WARN=92 | BLOCK=0)
+     Disposition: EXPLAINED / BENCHMARK ARTIFACT. In the interleaved benchmark,
+     a single shared IncrementalVMFTracker ingests 1 system telemetry sentence
+     after every 10 logical CoT steps (wumpus/tumpus domain), causing recurrent
+     domain shifts that trigger precision-drop warnings (kappa_ratio < 0.80).
+
+[14] Dual-Circuit Precedence & Conflict Resolution
+     Disposition: DOCUMENTED. _decide() enforces strict safety-first precedence:
+     BLOCK if either circuit triggers BLOCK -> else WARN if either triggers
+     WARN -> else PASS.
+
+[15] IP & Licensing Scope Notice
+     Disposition: CONFIRMED / RETAINED. Open-source MIT showcase scope vs.
+     proprietary commercial IP (Andrey Kettler / BARCHER Group) remains
+     explicitly delineated in repository notices.
+
+5. AUDIT SIGN-OFF & ARTIFACT STATUS
+--------------------------------------------------------------------------------
+Status: INTERNAL AUDIT COMPLETE (15/15 items resolved or documented).
+Verified Files:
+  - mod_unified_guard.py (INVALID_EMBEDDING + export_summary fix)
+  - mod_benchmark_unified_100.py (AUPRC, get_meta, RSS portability, clean copy)
+  - PHASE_EVENTS/BENCHMARKS/combined_mod_benchmark_unified_100_test_2.txt
+================================================================================
