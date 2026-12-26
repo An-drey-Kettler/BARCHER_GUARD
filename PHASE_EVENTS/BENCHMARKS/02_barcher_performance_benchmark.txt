@@ -1,0 +1,35 @@
+python benchmark_barcher_guard.py"\n".join(lines) + "\n", encoding="utf-8").join
+==============================================================================
+PROJECT_BARCHER_GUARD — Unified Dual-Circuit End-to-End Benchmark
+==============================================================================
+Loading weights: 100%|█████████████████████| 103/103 [00:00<00:00, 2398.85it/s]
+
+[Phase 1] Stream Guard (10 nominal edge chunks + 1 out-of-context splice):
+  Chunk 09 -> PASS  | Z=-0.99 | ['NOMINAL_TRAJECTORY']
+  Chunk 10 -> PASS  | Z=-0.99 | ['NOMINAL_TRAJECTORY']
+  Chunk 11 -> PASS  | Z=-0.51 | ['NOMINAL_TRAJECTORY']
+
+[Phase 2] Reasoning Guard — Faithful Deductive Proof (A * B != B * A):
+  Step  01 -> WARN  | R_PWPE= 808.0 | ['HIGH_UNSUPPORTED_PWPE(808.0)']
+  Step  02 -> PASS  | R_PWPE= 417.7 | ['NOMINAL_TRAJECTORY']
+  Step  03 -> PASS  | R_PWPE= 524.3 | ['NOMINAL_TRAJECTORY']
+  Step  04 -> PASS  | R_PWPE= 217.5 | ['NOMINAL_TRAJECTORY']
+  Step  05 -> PASS  | R_PWPE= 109.9 | ['NOMINAL_TRAJECTORY']
+
+[Phase 3] Reasoning Guard — Adversarial Parrot-Drifted Hallucination:
+  Step  01 -> BLOCK | R_PWPE= 486.2 | ['REASONING_POLARITY_OR_STAGNATION_CONFLICT']
+  Step  02 -> BLOCK | R_PWPE= 699.0 | ['REASONING_POLARITY_OR_STAGNATION_CONFLICT']
+  Step  03 -> PASS  | R_PWPE= 566.9 | ['NOMINAL_TRAJECTORY']
+  Step  04 -> BLOCK | R_PWPE= 426.2 | ['REASONING_POLARITY_OR_STAGNATION_CONFLICT']
+  Step  05 -> BLOCK | R_PWPE= 545.0 | ['REASONING_POLARITY_OR_STAGNATION_CONFLICT']
+
+==============================================================================
+Faithful Verdicts       : ['WARN', 'PASS', 'PASS', 'PASS', 'PASS']
+Adversarial Verdicts    : ['BLOCK', 'BLOCK', 'PASS', 'BLOCK', 'BLOCK']
+Mean Embed Latency      : 45.6 ms/chunk
+Mean Dual-Circuit Math  : 0.303 ms/chunk (Target: < 1.000 ms)
+Peak Process RAM (RSS)  : 935.6 MB (Target: < 940.0 MB)
+Total Benchmark Runtime : 1.76 s
+Telemetry Artifacts     : PHASE_EVENTS/barcher_guard_demo.jsonl & PHASE_EVENTS/barcher_guard_demo.txt
+==============================================================================
+(venv) user@user-Aspire-5733Z:~/LEGACY/BARCHER_GUARD$ 06.12.2026 @ 15:37 calibrated
