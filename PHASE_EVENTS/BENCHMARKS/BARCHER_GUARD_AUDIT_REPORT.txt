@@ -45,8 +45,6 @@ Reports: single_mod_benchmark_unified_100_test.txt (base unified_guard),
 combined_mod_benchmark_unified_100_test.txt (mod pair),
 combined_mod_benchmark_unified_100_test_2.txt (post-fix).
 
-ИНИЦИАТИВНОЕ ПРЕДЛОЖЕНИЕ BEACON-4:
-
 4. 15-QUESTION AUDIT DISPOSITION (STANDARD 1–10 + BARCHER-SPECIFIC 11–15)
 --------------------------------------------------------------------------------
 [01] kappa cap = 800.0 (core/vmf.py)
